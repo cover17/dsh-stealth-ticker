@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Market ticker bar",
+    "description": "Shows a semi-transparent market bar at the bottom of the window: A-share/HK indices (Tencent), crypto (Binance) and spot gold/silver (Sina), refreshing every 5 seconds, collapsible into a bottom-right pill. Choose instruments, up/down color scheme and on/off in Settings > Market Ticker; changes apply instantly. Free, no API key."
+  }
+}
