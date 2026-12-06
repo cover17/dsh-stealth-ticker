@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.6
+
+- Both clients now keep the last valid quotes and mark every symbol stale when a quote request throws or the host reports a failed round. The refresh ring freezes in red and recovers on the next successful round.
+- Renamed the package to `dsh-stealth-ticker` and updated the bundle's module reference. The loader entry ID, quote routes, and watchlist storage key stay the same.
+- Declared the supported DSH version range and documented profile selection, the package rename, and how to run the source tests.
+
 ## 0.5.5 — Missing-value safety & stale-quote indication
 - **P1: missing prices no longer render as zero.** `toNum` now rejects `null`, `undefined`, empty strings and whitespace before `Number()` (which used to coerce all of them to `0`). Legal zero (`"0"`, `0`, `-0`) is preserved, so a genuine flat quote still shows `0.00%`.
 - **P1: partial source failures are now visible.** Host returns a shared quote contract `{ok, empty, items, missing}`; `missing` lists codes that requested a quote but got no valid price (source timeout, empty field, illegal number). The client keeps the last valid price for those codes but marks the whole row stale — dimmed, grey dotted-underline italic price/pct, and a tooltip explaining the quote is from the last successful fetch. Recovery clears the mark.

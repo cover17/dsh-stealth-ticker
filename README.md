@@ -41,7 +41,7 @@ DeepSeek Harness 的**低调行情栏**。窗口底部只占 **32px**，扫一�
 |---|---|
 | 正常 | 顺时针匀速走完一圈，每次**成功**取到数据后从满圈重新开始 |
 | 部分更新 | 圆环变**琥珀色**并继续走（本轮确实有数据落地，但部分标的仍是上次有效值）；悬停提示「部分数据源未更新，部分行情为上次有效值（约 X.X 秒后重试）」 |
-| 失败 | 整圈变红并**冻结在满圈**，动画停止；鼠标悬停提示「刷新失败，行情未更新（上次成功 HH:mm:ss）」，从未成功过则显示「（尚未成功获取过）」 |
+| 失败 | 全部标的保留上次有效报价并标为陈旧，整圈变红并**冻结在满圈**。鼠标悬停可查看上次成功时间。行情服务返回失败或请求本身抛错时都进入此状态。 |
 
 关键点：**只有成功才推进动画 key**，失败不会重启动画。所以「圈不动」本身就是「数据没在更新」的信号。三种状态互斥且可辨：正常 = 走圈，部分更新 = 琥珀色走圈，全失败 = 红色冻结。
 
@@ -66,7 +66,7 @@ DeepSeek Harness 的**低调行情栏**。窗口底部只占 **32px**，扫一�
   - `灰色伪装色`：现价和涨跌幅统一为 `#8f96a3`，涨跌方向由正负号表示。
 - **总开关**：关掉后横条收起为胶囊
 
-所有配置存在浏览器 `localStorage` 的 `dsh-market-ticker:settings` 键下，横条与设置页共享同一份状态并即时互相同步。旧版基于 `codes` 的配置会自动迁移成 `symbols: [{code, name}]`。
+所有配置存在浏览器 `localStorage` 的 `dsh-market-ticker:settings` 键下，横条与设置页共享同一份状态并即时互相同步。包名变更时保留这个历史键，以便继续读取同一页面来源下的已有配置。旧版基于 `codes` 的配置会自动迁移成 `symbols: [{code, name}]`。
 
 ## 数据源
 
@@ -87,7 +87,9 @@ DeepSeek Harness 的**低调行情栏**。窗口底部只占 **32px**，扫一�
 
 ## 安装
 
-前置：DSH 0.2.x（在 0.2.2-rc.5 上验证），Node `^22.19.0 || >=24.0.0`。
+支持范围为 DSH `>=0.2.2-rc.5 <0.3.0-0`。已在 DSH `0.2.2-rc.5` 的 Web profile 验证打包安装、启动和报价路由。Node 要求为 `^22.19.0 || >=24.0.0`。
+
+下方命令以 Web 的 `web` profile 为例。DSH Desktop 通常使用 `desktop`，请替换成您实际使用的 profile 名称。
 
 **本地目录安装**（开发时用这个，改文件即时生效）：
 
@@ -156,13 +158,13 @@ dsh-stealth-ticker/
 ├── locale/{zh,en}.json # 插件标题与描述
 ├── icon.svg            # 36x36 插件图标
 ├── assets/screenshot.png     # 当前版本横条特写（灰色伪装色，3x）
-├── test/               # 无依赖断言：拖动排序 / 报价契约 / 圆环三态 / 陈旧渲染
+├── test/               # 无依赖断言：拖动排序 / 报价契约 / 圆环三态 / 陈旧渲染与恢复
 ├── CHANGELOG.md
 ├── LICENSE
 └── package.json
 ```
 
-公开项目名为 `dsh-stealth-ticker`。为兼容已有安装，插件 ID 和包名沿用 `dsh-stock-ticker`，路由前缀为 `/dsh-stock-ticker/`。
+从 0.5.6 起，包名为 `dsh-stealth-ticker`。已安装本项目旧包 `dsh-stock-ticker` 的用户，请在同一 profile 移除旧包后再安装新版。加载条目 ID 仍是 `stock-ticker`，行情路由前缀仍是 `/dsh-stock-ticker/`。升级时请保留同一页面来源的浏览器存储。
 
 ## 已知限制
 
@@ -173,6 +175,8 @@ dsh-stealth-ticker/
 - 价格仅供参考，以交易所为准
 
 ## 开发校验
+
+在 Git 源码检出目录运行下列命令。开发测试和动态插件入口随源码提供。
 
 ```bash
 # bundle 形态语法（lib/* 是 ESM）
@@ -188,6 +192,7 @@ node test/test-drag-controller.cjs    # 16 passed
 node test/test-quote-contract.cjs     # 62 passed（两个 Host 入口共用同一组 fixtures）
 node test/test-refresh-ring.cjs       # 27 passed
 node test/test-stale-item.cjs         # 11 passed
+node test/test-refresh-recovery.cjs   # 两种客户端：请求异常、旧价标记与恢复
 
 # 打包清单
 npm pack --dry-run --json --ignore-scripts

@@ -1,6 +1,6 @@
 {
-  "name": "dsh-stock-ticker",
-  "version": "0.5.5",
+  "name": "dsh-stealth-ticker",
+  "version": "0.5.6",
   "description": "Bottom market ticker bar for DeepSeek Harness: A-shares, HK stocks, crypto (Binance) and spot gold/silver, with in-app search, drag reordering, missing-value safety and stale-quote indication. Free, no API key.",
   "license": "MIT",
   "keywords": [
@@ -58,6 +58,7 @@
     "@deepseek-ai/cordis": "~4.1.0"
   },
   "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0",
     "node": "^22.19.0 || >=24.0.0"
   }
 }

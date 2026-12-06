@@ -4,6 +4,7 @@
 // color modes and an on/off switch, all stored in localStorage and shared with
 // the "行情看板" settings page. Data comes from the `getQuotes` / `search` RPCs.
 
+// Keep the legacy key so existing watchlists survive a package rename.
 const SETTINGS_KEY = 'dsh-market-ticker:settings'
 const DEFAULT_SYMBOLS = [
   { code: 'sh000001', name: '上证指数' },
@@ -284,6 +285,13 @@ return {
           lastDurationRef.current = Date.now() - startedAt
           forceRender((n) => n + 1)
         }
+        const markFailed = (message) => {
+          const allStale = {}
+          for (const s of settings.symbols) allStale[s.code] = true
+          staleRef.current = allStale
+          partialRef.current = false
+          setErr(message)
+        }
         const load = async () => {
           const startedAt = Date.now()
           try {
@@ -307,17 +315,13 @@ return {
               partialRef.current = false
               setErr(null)
             } else {
-              setErr((data && data.error) || '获取失败')
-              const allStale = {}
-              for (const s of settings.symbols) allStale[s.code] = true
-              staleRef.current = allStale
-              partialRef.current = false
+              markFailed((data && data.error) || '获取失败')
             }
             finish(startedAt)
             if (alive) schedule()
           } catch (e) {
             if (!alive) return
-            setErr(String((e && e.message) || e))
+            markFailed(String((e && e.message) || e) || '获取失败')
             finish(startedAt)
             schedule()
           }

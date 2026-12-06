@@ -1,6 +1,6 @@
-# dsh-market-ticker bundle patch: insert the ticker as a single loader entry.
+# dsh-stealth-ticker bundle patch: insert the ticker as a single loader entry.
 # Host entry (lib/index.js) registers the same-origin `/dsh-stock-ticker/quotes`
 # route; the client bundle (lib/client.js) renders the bottom bar and polls it.
 - insert:
     - id: stock-ticker
-      name: dsh-stock-ticker
+      name: dsh-stealth-ticker
