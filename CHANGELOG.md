@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.7
+
+- Fixed the 0.5.6 client startup failure by registering the browser bundle under the new package name and aligning the Host and Client exports. The loader entry ID, quote routes, and saved watchlist key stay the same.
+- Added a client registration regression test and made the Desktop profile the default in the README examples.
+
 ## 0.5.6
 
 - Both clients now keep the last valid quotes and mark every symbol stale when a quote request throws or the host reports a failed round. The refresh ring freezes in red and recovers on the next successful round.

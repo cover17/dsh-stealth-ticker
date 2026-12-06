@@ -89,18 +89,18 @@ DeepSeek Harness 的**低调行情栏**。窗口底部只占 **32px**，扫一�
 
 支持范围为 DSH `>=0.2.2-rc.5 <0.3.0-0`。已在 DSH `0.2.2-rc.5` 的 Web profile 验证打包安装、启动和报价路由。Node 要求为 `^22.19.0 || >=24.0.0`。
 
-下方命令以 Web 的 `web` profile 为例。DSH Desktop 通常使用 `desktop`，请替换成您实际使用的 profile 名称。
+下方命令以 DSH Desktop 的 `desktop` profile 为例。浏览器版通常使用 `web`，请替换成您实际使用的 profile 名称。
 
 **本地目录安装**（开发时用这个，改文件即时生效）：
 
 ```bash
-dsh plugin --profile web add file:D:/path/to/dsh-stealth-ticker
+dsh plugin --profile desktop add file:D:/path/to/dsh-stealth-ticker
 ```
 
 **从 GitHub 安装**：
 
 ```bash
-dsh plugin --profile web add github:cover17/dsh-stealth-ticker
+dsh plugin --profile desktop add github:cover17/dsh-stealth-ticker
 ```
 
 也可以让 DSH 的 `plugin_manager` 直接装本地目录（`install_bundle`）。
@@ -193,6 +193,7 @@ node test/test-quote-contract.cjs     # 62 passed（两个 Host 入口共用同�
 node test/test-refresh-ring.cjs       # 27 passed
 node test/test-stale-item.cjs         # 11 passed
 node test/test-refresh-recovery.cjs   # 两种客户端：请求异常、旧价标记与恢复
+node test/test-client-registration.cjs # 客户端注册 ID 和两端模块名与包名一致
 
 # 打包清单
 npm pack --dry-run --json --ignore-scripts
